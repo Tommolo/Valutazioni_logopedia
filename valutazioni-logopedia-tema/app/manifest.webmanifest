@@ -1,0 +1,32 @@
+{
+  "name": "DDE-2 · MT · BDE-2 · BVL · Rustioni — Correzione clinica",
+  "short_name": "DDE-2 MT BVL",
+  "description": "Correzione DDE-2, Prove MT (anche superiori: Avanzate-3-Clinica e MT 16-19), BDE-2, BVL 4-12 (punteggi z e distanza dalla media) e Rustioni (punteggio ponderato, classi di merito, errori): velocità, accuratezza, punteggi z, fasce di prestazione, percentile e punteggi ponderati.",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EFF2F7",
+  "theme_color": "#131F3B",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

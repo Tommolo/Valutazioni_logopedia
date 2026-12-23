@@ -1,0 +1,217 @@
+/* Valutazioni Logopedia — Portale: stile di accesso, area privata e barra account.
+   Stessa lingua grafica dell'app: carta a quadretti, penna blu, evidenziatore. */
+
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/Newsreader-normal-400_700.woff2') format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/Newsreader-italic-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/IBMPlexSans-normal-400.woff2') format('woff2')}
+
+:root{
+  --paper:#EFF2F7; --sheet:#FFFFFF; --sheet-2:#F6F8FC;
+  --ink:#131F3B; --ink-2:#2A3A5C; --ink-soft:#4D5E80;
+  --pen:#2148C0; --pen-dark:#173896; --marker:#FFDB4D;
+  --rule:rgba(19,31,59,.16); --rule-soft:rgba(19,31,59,.08);
+  --red:#C2362B; --red-bg:#FBEAE8; --red-ink:#7E1F17;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--pen);text-underline-offset:2px}
+a:hover{color:var(--pen-dark)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+
+.vl-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============================================================
+   PORTALE (ospiti)
+   ============================================================ */
+.vl-portal{
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(16px,3.6vw,48px);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(33,72,192,.16) 1px, transparent 1.4px) 0 0/22px 22px,
+    var(--paper);
+}
+.vl-portal-grid{
+  width:100%; max-width:1060px;
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,430px);
+  gap:clamp(18px,3.4vw,46px); align-items:stretch;
+}
+
+/* — pannello del marchio — */
+.vl-brand{
+  position:relative; overflow:hidden;
+  background:var(--ink); color:#EEF1F8;
+  border-radius:28px; padding:clamp(24px,3.6vw,48px) clamp(22px,3.4vw,46px) clamp(26px,3.6vw,44px);
+  display:flex; flex-direction:column; justify-content:center;
+  box-shadow:0 26px 54px -34px rgba(19,31,59,.8);
+}
+.vl-brand::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 1.4px) 0 0/22px 22px;
+  pointer-events:none;
+}
+.vl-brand::after{
+  content:""; position:absolute; right:-70px; bottom:-90px; width:290px; height:290px; border-radius:50%;
+  background:radial-gradient(circle at 38% 38%, rgba(255,219,77,.30), rgba(255,219,77,0) 68%);
+  pointer-events:none;
+}
+.vl-brand > *{position:relative;z-index:1}
+.vl-brand-tile{width:66px;height:66px;margin:0 0 18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.vl-brand-kicker{margin:0 0 4px;font-size:.8rem;font-weight:600;letter-spacing:.06em;color:#A9B6D6}
+.vl-brand-title{
+  margin:0; font-family:var(--serif); font-weight:600; letter-spacing:-.015em;
+  font-size:clamp(1.9rem,3.1vw,3.2rem); line-height:1.02; color:#fff; white-space:nowrap;
+}
+.vl-brand-dot{color:#8FA1CC}
+.vl-hl{
+  color:inherit; padding:0 .05em;
+  background:linear-gradient(transparent 60%, var(--marker) 60%, var(--marker) 92%, transparent 92%);
+}
+.vl-brand-sub{margin:12px 0 20px;font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,1.6vw,1.3rem);color:#C8D2EA}
+.vl-syl{letter-spacing:.015em}
+.vl-brand-text{margin:0 0 22px;max-width:44ch;font-size:.98rem;line-height:1.55;color:#D5DCEC}
+.vl-brand-text strong{color:#fff;font-weight:600}
+.vl-brand-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.vl-brand-list li{display:flex;align-items:center;gap:12px;font-size:.9rem;color:#D5DCEC}
+.vl-tag{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  min-width:84px; padding:3px 10px; border-radius:999px; font-size:.74rem; font-weight:700; letter-spacing:.02em;
+}
+.vl-tag-dde{background:var(--marker);color:var(--ink)}
+.vl-tag-mt{border:1px solid rgba(255,255,255,.4);color:#fff}
+.vl-tag-bde{background:var(--pen);color:#fff}
+.vl-tag-bvl{background:#DCE6FA;color:var(--ink)}
+.vl-tag-rust{background:var(--ink-2);color:var(--marker);border:1px solid rgba(255,219,77,.45)}
+.vl-tag-priv{border:1px solid rgba(143,161,204,.65);color:#C8D2EA}
+
+/* — foglio del modulo — */
+.vl-sheet{
+  background:var(--sheet); border-radius:24px;
+  border:1px solid var(--rule-soft);
+  box-shadow:0 26px 50px -34px rgba(19,31,59,.55);
+  padding:clamp(22px,3vw,34px) clamp(20px,2.8vw,34px) clamp(22px,3vw,32px);
+  display:flex; flex-direction:column; justify-content:center;
+}
+.vl-sheet-head{margin:0 0 18px}
+.vl-sheet-head h2{margin:0 0 4px;font-family:var(--serif);font-weight:600;font-size:1.72rem;line-height:1.15;letter-spacing:-.01em}
+.vl-sheet-head p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+.vl-tabs{
+  display:grid; grid-template-columns:1fr 1fr; gap:4px;
+  padding:4px; margin:0 0 20px;
+  background:var(--sheet-2); border:1px solid var(--rule); border-radius:14px;
+}
+.vl-tab{
+  display:flex; align-items:center; justify-content:center;
+  min-height:44px; border-radius:10px; text-decoration:none;
+  font-weight:600; font-size:.95rem; color:var(--ink-soft);
+}
+.vl-tab:hover{color:var(--ink)}
+.vl-tab.is-active{background:var(--ink);color:#fff;box-shadow:0 8px 16px -10px rgba(19,31,59,.75)}
+.vl-tab.is-active:hover{color:#fff}
+
+.vl-alert{
+  display:flex; gap:10px; align-items:flex-start;
+  margin:0 0 18px; padding:11px 14px; border-radius:12px;
+  background:var(--red-bg); border:1px solid rgba(194,54,43,.32); color:var(--red-ink);
+  font-size:.92rem; line-height:1.4;
+}
+.vl-alert p{margin:0}
+.vl-alert-mark{
+  flex:none; width:22px; height:22px; margin-top:1px; border-radius:50%;
+  background:var(--red); color:#fff; font-weight:700; font-size:.8rem; line-height:22px; text-align:center;
+}
+
+.vl-form{display:flex; flex-direction:column; gap:15px}
+.vl-esca{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.vl-field{display:flex;flex-direction:column;gap:5px}
+.vl-field label{font-size:.78rem;font-weight:600;letter-spacing:.045em;text-transform:uppercase;color:var(--ink-soft)}
+.vl-field input[type=text],
+.vl-field input[type=email],
+.vl-field input[type=password]{
+  width:100%; padding:11px 13px; border-radius:11px;
+  border:1.5px solid var(--rule); background:#FBFCFE;
+  font:inherit; font-size:1.02rem; color:var(--ink);
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.vl-field input:hover{border-color:rgba(33,72,192,.45)}
+.vl-field input:focus{outline:none;border-color:var(--pen);background:#fff;box-shadow:0 0 0 3px rgba(33,72,192,.2)}
+.vl-hint{font-size:.8rem;color:var(--ink-soft)}
+.vl-check{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;line-height:1.45;color:var(--ink-2);cursor:pointer}
+.vl-check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--pen)}
+
+.vl-btn{
+  appearance:none; border:0; cursor:pointer; width:100%; min-height:48px;
+  padding:12px 18px; border-radius:12px;
+  background:var(--pen); color:#fff; font-weight:600; font-size:1rem; letter-spacing:.01em;
+  box-shadow:0 14px 24px -16px rgba(33,72,192,.95), inset 0 -2px 0 rgba(0,0,0,.16);
+  transition:background .15s, transform .05s;
+}
+.vl-btn:hover{background:var(--pen-dark)}
+.vl-btn:active{transform:translateY(1px)}
+
+.vl-alt{margin:16px 0 0;text-align:center;font-size:.9rem;color:var(--ink-soft)}
+.vl-privacy{
+  margin:18px 0 0; padding-top:14px; border-top:1px dashed var(--rule);
+  font-size:.82rem; line-height:1.5; color:var(--ink-soft);
+}
+
+/* ============================================================
+   AREA PRIVATA (logopedista collegato): barra account + app
+   ============================================================ */
+.vl-app-page{overflow:hidden;background:var(--paper)}
+.vl-shell{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.vl-account{
+  flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:42px; padding:6px 12px 6px 14px;
+  background:#0D1730; color:#E8ECF5; font-size:.86rem;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.vl-account-name{display:flex;align-items:center;gap:9px;min-width:0}
+.vl-account-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl-account-text strong{font-weight:600;color:#fff}
+.vl-account-tile{
+  flex:none; width:26px; height:26px; border-radius:7px;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--marker); color:var(--ink);
+  font-family:var(--serif); font-weight:700; font-size:.8rem; line-height:1;
+  padding-bottom:4px; box-shadow:inset 0 -3px 0 -1px var(--red);
+}
+.vl-logout{
+  flex:none; display:inline-flex; align-items:center; min-height:30px; padding:3px 14px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.34);
+  color:#fff; text-decoration:none; font-weight:600; font-size:.82rem;
+}
+.vl-logout:hover{background:rgba(255,255,255,.13);color:#fff}
+.vl-logout:focus-visible{outline-color:var(--marker)}
+.vl-site-app{position:relative;flex:1 1 auto;min-height:0}
+.vl-site-app iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:var(--paper)}
+
+/* ============================================================
+   SCHERMI STRETTI
+   ============================================================ */
+@media (max-width:880px){
+  .vl-portal{align-items:flex-start;padding:14px 14px 26px}
+  .vl-portal-grid{grid-template-columns:1fr;max-width:520px;gap:14px}
+  .vl-brand{border-radius:22px;padding:18px 18px 20px}
+  .vl-brand-tile{width:48px;height:48px;margin:0 0 10px}
+  .vl-brand-kicker{display:none}
+  .vl-brand-title{font-size:clamp(1.5rem,7.2vw,2.1rem)}
+  .vl-brand-sub{margin:6px 0 0;font-size:1.02rem}
+  .vl-brand-text,.vl-brand-list{display:none}
+  .vl-sheet{border-radius:20px;padding:20px 16px 22px}
+  .vl-sheet-head{margin-bottom:14px}
+  .vl-sheet-head h2{font-size:1.48rem}
+}
+@media (max-width:420px){
+  .vl-account{font-size:.8rem;padding-left:10px}
+  .vl-account-tile{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}

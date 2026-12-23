@@ -1,0 +1,12 @@
+/*
+Theme Name: Valutazioni Logopedia — Portale
+Description: Portale di accesso per logopedisti: registrazione libera con email e password, accesso e area privata con l'app «DDE-2, Prove MT, BDE-2, BVL 4-12 e Rustioni, correzione clinica» a tutto schermo. L'archivio delle valutazioni è custodito nel database di WordPress per account e sincronizzato tra dispositivi (API REST del tema). Nessuna intestazione, menu o piè di pagina del sito; la bacheca di WordPress resta normale.
+Author: Valutazioni Logopedia
+Version: 2.7.2
+Requires at least: 5.8
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: valutazioni-logopedia-tema
+*/
